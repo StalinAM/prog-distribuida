@@ -8,6 +8,6 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: web03-db
+      POSTGRES_DB: bookstore
     ports:
       - "5432:5432"

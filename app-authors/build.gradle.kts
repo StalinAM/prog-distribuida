@@ -28,6 +28,10 @@ dependencies {
     //REST
     implementation("io.quarkus:quarkus-rest")
     implementation("io.quarkus:quarkus-rest-jsonb")
+    //DB
+    implementation("io.quarkus:quarkus-flyway")
+    runtimeOnly("org.flywaydb:flyway-database-postgresql:12.5.0")
+
 
 }
 
