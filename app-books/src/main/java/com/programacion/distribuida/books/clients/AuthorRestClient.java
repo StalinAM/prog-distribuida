@@ -6,10 +6,11 @@ import jakarta.ws.rs.core.MediaType;
 import java.util.List;
 import org.eclipse.microprofile.rest.client.inject.RegisterRestClient;
 
-@RegisterRestClient(configKey = "AuthorRestClient")
+//@RegisterRestClient(configKey = "AuthorRestClient")
 @Path("/authors")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
+@RegisterRestClient(baseUri = "stork://authors-api")
 public interface AuthorRestClient {
 
 //    @GET

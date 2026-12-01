@@ -34,8 +34,12 @@ dependencies {
 
     // Service Discovery: registro en Consul (Vert.x) y descubrimiento con Stork
     implementation("io.smallrye.reactive:smallrye-mutiny-vertx-consul-client")
+
     implementation("io.quarkus:quarkus-smallrye-stork")
+
+    implementation("io.smallrye.stork:stork-service-discovery-static-list")
     implementation("io.smallrye.stork:stork-service-discovery-consul")
+
     implementation("io.quarkus:quarkus-jackson")
 }
 
