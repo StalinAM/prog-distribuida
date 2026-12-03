@@ -13,6 +13,9 @@ import jakarta.inject.Inject;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 import org.jboss.logging.Logger;
 
+import java.net.InetAddress;
+import java.net.UnknownHostException;
+
 @ApplicationScoped
 public class BooksLifecycle {
 
@@ -37,11 +40,14 @@ public class BooksLifecycle {
     @ConfigProperty(name = "app.name", defaultValue = "app-books")
     String appName;
 
-    private final String ipAddress = "127.0.0.1";
+    private final String ipAddress = InetAddress.getLocalHost().getHostAddress();
 
     private String serviceId;
     private ConsulClient client;
     private volatile long retryTimer = -1L;
+
+    public BooksLifecycle() throws UnknownHostException {
+    }
 
     @PostConstruct
     public void construct() {
